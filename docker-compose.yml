@@ -1,9 +1,6 @@
 services:
   jelu:
-    image: 
-wabayang/jelu
-:
-0.88.4
+    image: wabayang/jelu:0.88.4
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
