@@ -4,7 +4,7 @@ TOS 应用仓库说明：Jelu 的容器化部署与应用中心打包准备。
 
 ## 应用简介
 
-Jelu 是一个可在自有 NAS 上运行的容器应用。
+Jelu 是一个自托管书籍收藏和待读清单管理器，支持封面、导入和阅读进度。
 
 - 上游项目：https://bayang.github.io/jelu-web
 - Docker 镜像：wabayang/jelu:0.88.4
@@ -25,7 +25,7 @@ Jelu 是一个可在自有 NAS 上运行的容器应用。
 docker run -d --name jelu --restart unless-stopped -e TZ=Asia/Shanghai wabayang/jelu:0.88.4
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方 Docker 示例使用容器端口 11111，并分别挂载 `/config`、`/database`、`/files/images` 和 `/files/imports`；本 TOS 包映射宿主端口 10039，并持久化上述目录。
 
 ## 配置与数据
 

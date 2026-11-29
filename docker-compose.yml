@@ -4,3 +4,10 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+    ports:
+      - "10039:11111"
+    volumes:
+      - ./config:/config
+      - ./database:/database
+      - ./files/images:/files/images
+      - ./files/imports:/files/imports
